@@ -124,6 +124,7 @@
                 return s;
               },
               encrypt1: function (e, t, n) {
+                console.log(e);
                 t = u.parse(t), n && n.iv || ((n = n || {}).iv = u.parse("0000000000000000"));
                 for (var r = m.encrypt(c, e, t, n), o = r.ciphertext.words, i = r.ciphertext.sigBytes, s = [], a = 0; a < i; a++) {
                   var _ = o[a >>> 2] >>> 24 - a % 4 * 8 & 255;
@@ -3358,6 +3359,7 @@
         var e = t.$_BJCe.$_BIBC();
         t.$_CCFV = e, t.$_EJN.cc = n.cc, t.$_EJN.ww = n.supportWorker, t.$_EJN.i = e;
         console.log(de.stringify(t.$_EJN));
+        // console.log(t.$_CCHP())
         var r = t.$_CCGr(),
           o = $_BFr().encrypt1(de.stringify(t.$_EJN), t.$_CCHP()),
           i = p.$_HEJ(o),

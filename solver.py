@@ -45,7 +45,7 @@ class GeetestV3:
                 "callback": Geetest.callback()
             }
         )
-        fp_i = "!!".join(["-1"] * 74)
+        fp_i = "-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1!!-1"
         self.cb = Geetest.callback()
         task_response = self.session.get(
             "https://api.geetest.com/get.php",
@@ -81,14 +81,14 @@ class GeetestV3:
                         "voice": 128,
                         "beeline": 50
                     },
-                    "cc": 4,
+                    "cc": 14,
                     "ww": True,
                     "i": fp_i
                 })
             }
         )
         self.task = Geetest.parse_response(self.cb, task_response.text)
-        #print(self.task)
+        # print(self.task)
         printf(
             Levels.INFO,
             args={
@@ -319,8 +319,15 @@ class GeetestV3:
 
 
 if __name__ == "__main__":
-    r = requests.get(f"https://2captcha.com/api/v1/captcha-demo/gee-test/init-params?t={int(time.time() * 1000)}").json()
-    result = GeetestV3("https://2captcha.com/demo/geetest", "81388ea1fc187e0c335c0a8907ff2625", choice(open("./assets/gpus.txt", "r").readlines()).strip(),  r["challenge"]).solve()
+    init_params = requests.get(
+        f"https://2captcha.com/api/v1/captcha-demo/gee-test/init-params?t={int(time.time() * 1000)}"
+    ).json()
+    result = GeetestV3(
+        "https://2captcha.com/demo/geetest",
+        init_params["gt"],
+        init_params["challenge"],
+        choice(open("./assets/gpus.txt", "r").readlines()).strip(),
+    ).solve()
     if result["solved"] == True:
         r = requests.post(
             "https://2captcha.com/api/v1/captcha-demo/gee-test/verify",
